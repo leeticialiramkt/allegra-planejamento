@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formação 2027 — Allegra Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+    :root {
+      --verde: #1a4a30;
+      --verde-m: #2d6b4a;
+      --verde-claro: #3d8b5e;
+      --verde-pale: #e8f4ec;
+      --dourado: #c9a84c;
+      --dourado-pale: #fdf6e3;
+      --bege: #faf8f3;
+      --bege-borda: #e8dfc8;
+      --cinza: #6b7280;
+      --cinza-claro: #f3f4f6;
+      --preto: #1a1a1a;
+      --lote1: #1a4a30;
+      --lote2: #1e3a5f;
+      --lote3: #7c4d1e;
+      --urgencia: #c0392b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bege); color: var(--preto); line-height: 1.6; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #0d2218 0%, #1a4a30 55%, #0d2218 100%); color: white; padding: 52px 40px 44px; text-align: center; }
+    .hero-agency { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; margin-bottom: 6px; }
+    .hero h1 span { color: #c9a84c; }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); font-weight: 300; margin-bottom: 28px; }
+    .hero-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .hero-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+    .hero-pill.ouro { background: rgba(201,168,76,0.25); border-color: rgba(201,168,76,0.5); color: #e8c96a; }
+
+    /* CONTAINER */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 48px 0 0; }
+    .sec-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--verde-m); margin-bottom: 6px; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .sec-desc { font-size: 14px; color: var(--cinza); max-width: 600px; margin-bottom: 20px; }
+
+    /* INFO STRIP */
+    .info-strip { background: white; border-radius: 12px; border: 1px solid var(--bege-borda); display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; margin-bottom: 32px; }
+    .info-cell { padding: 20px 22px; border-right: 1px solid var(--cinza-claro); }
+    .info-cell:last-child { border-right: none; }
+    .ic-l { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--cinza); font-weight: 600; margin-bottom: 4px; }
+    .ic-v { font-size: 17px; font-weight: 700; color: var(--preto); }
+    .ic-v small { font-size: 11px; font-weight: 400; color: var(--cinza); }
+
+    /* LOTES */
+    .lotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    .lote { border-radius: 14px; padding: 26px; color: white; position: relative; overflow: hidden; }
+    .lote::before { content: ''; position: absolute; right: -20px; top: -20px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+    .lote.l1 { background: linear-gradient(135deg, var(--lote1), #2d6b4a); }
+    .lote.l2 { background: linear-gradient(135deg, var(--lote2), #2e5180); }
+    .lote.l3 { background: linear-gradient(135deg, var(--lote3), #b87333); }
+    .lote-n { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; opacity: 0.65; margin-bottom: 4px; }
+    .lote-prazo { font-size: 13px; font-weight: 700; margin-bottom: 14px; opacity: 0.9; }
+    .lote-price { font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .lote-price small { font-size: 13px; font-weight: 400; opacity: 0.8; }
+    .lote-matricula { font-size: 12px; margin-top: 6px; opacity: 0.85; }
+    .lote-arg { font-size: 11px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); opacity: 0.8; font-style: italic; }
+
+    /* CRONOGRAMA TABLE */
+    .cron-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; border: 1px solid var(--bege-borda); margin-bottom: 32px; font-size: 12px; }
+    .cron-table th { background: var(--preto); color: white; padding: 11px 15px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .cron-table td { padding: 14px 15px; border-bottom: 1px solid var(--cinza-claro); vertical-align: top; }
+    .cron-table tr:last-child td { border-bottom: none; }
+    .cron-table tr.inicio td { background: var(--verde-pale); font-weight: 500; }
+    .mes { font-weight: 700; font-size: 13px; }
+    .mes small { display: block; font-size: 10px; color: var(--cinza); font-weight: 400; }
+    .fase-lote1 { background: #dcfce7; color: #14532d; }
+    .fase-lote2 { background: #dbeafe; color: #1e3a5f; }
+    .fase-lote3 { background: #fef9c3; color: #7c4d1e; }
+    .fase-aq { background: #f0fdf4; color: #14532d; }
+    .fase-urg { background: #fee2e2; color: #991b1b; }
+    .fase-tag { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ul-mini { list-style: none; }
+    .ul-mini li { font-size: 12px; color: var(--cinza); padding: 2px 0; padding-left: 13px; position: relative; line-height: 1.5; }
+    .ul-mini li::before { content: '›'; position: absolute; left: 0; color: var(--verde-m); font-weight: 700; }
+    .ul-mini li strong { color: var(--preto); }
+
+    /* BUDGET */
+    .budget-block { background: white; border-radius: 12px; border: 1px solid var(--bege-borda); padding: 26px; margin-bottom: 32px; }
+    .budget-block h3 { font-size: 13px; font-weight: 700; color: var(--preto); margin-bottom: 18px; }
+    .brow { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .brow-label { width: 180px; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+    .brow-track { flex: 1; height: 22px; background: var(--cinza-claro); border-radius: 11px; overflow: hidden; }
+    .brow-fill { height: 100%; border-radius: 11px; display: flex; align-items: center; padding: 0 10px; font-size: 10px; font-weight: 700; color: white; }
+    .brow-value { width: 70px; text-align: right; font-size: 13px; font-weight: 700; }
+    .bf1 { background: var(--verde-m); }
+    .bf2 { background: #2563eb; }
+    .bf3 { background: #9333ea; }
+    .bf4 { background: var(--lote3); }
+    .budget-total-bar { background: var(--preto); color: white; border-radius: 10px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .btb-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; }
+    .btb-value { font-size: 22px; font-weight: 700; }
+
+    /* ADVANTAGE BOX */
+    .adv-box { background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .adv-box h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+    .adv-item { display: flex; gap: 10px; margin-bottom: 9px; font-size: 12px; line-height: 1.5; }
+    .adv-item::before { content: '✦'; flex-shrink: 0; color: #c4b5fd; font-size: 10px; margin-top: 3px; }
+    .adv-item span { opacity: 0.9; }
+
+    /* FORM MOCKUP */
+    .form-mockup { background: white; border-radius: 14px; border: 2px solid var(--verde-m); overflow: hidden; max-width: 480px; }
+    .form-top { background: var(--verde); color: white; padding: 18px 22px; }
+    .form-top .ft-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .form-top .ft-sub { font-size: 11px; opacity: 0.7; }
+    .form-body { padding: 18px 22px; }
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-size: 11px; font-weight: 700; color: var(--cinza); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .ff-input { background: var(--cinza-claro); border: 1px solid var(--bege-borda); border-radius: 6px; padding: 9px 12px; font-size: 12px; color: var(--cinza); }
+    .form-options { display: grid; gap: 6px; }
+    .form-option { border: 1px solid var(--bege-borda); border-radius: 6px; padding: 9px 12px; font-size: 12px; color: var(--preto); display: flex; align-items: center; gap: 8px; }
+    .form-option .fo-radio { width: 14px; height: 14px; border: 2px solid var(--bege-borda); border-radius: 50%; flex-shrink: 0; }
+    .form-option.selected { border-color: var(--verde-m); background: var(--verde-pale); }
+    .form-option.selected .fo-radio { border-color: var(--verde-m); background: var(--verde-m); }
+    .form-submit { width: 100%; background: var(--verde); color: white; border: none; border-radius: 8px; padding: 13px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+    .form-privacy { font-size: 10px; color: var(--cinza); text-align: center; margin-top: 8px; line-height: 1.5; }
+
+    /* CRIATIVO CARD */
+    .cri-card { background: white; border: 1px solid var(--bege-borda); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+    .cri-header { padding: 16px 20px 12px; border-bottom: 1px solid var(--cinza-claro); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .cri-num { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--verde-m); margin-bottom: 2px; }
+    .cri-title { font-size: 14px; font-weight: 700; color: var(--preto); }
+    .cri-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cri-badge { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 8px; background: var(--verde-pale); color: var(--verde); white-space: nowrap; }
+    .cri-badge.vdeo { background: #fce7f3; color: #9d174d; }
+    .cri-badge.img { background: #dcfce7; color: #065f46; }
+    .cri-badge.carro { background: #fef9c3; color: #854d0e; }
+    .cri-badge.adv { background: #f3e8ff; color: #6b21a8; }
+    .cri-badge.lote { background: #fef3c7; color: #92400e; }
+    .cri-badge.remarketing { background: #fee2e2; color: #991b1b; }
+    .cri-body { padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .cri-body-full { padding: 18px 20px; }
+    .cri-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cinza); margin-bottom: 8px; }
+    .copy-box { background: var(--bege); border: 1px solid var(--bege-borda); border-radius: 8px; padding: 14px; }
+    .copy-field { margin-bottom: 10px; }
+    .copy-field:last-child { margin-bottom: 0; }
+    .cf-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cinza); margin-bottom: 3px; }
+    .cf-text { font-size: 12px; color: var(--preto); line-height: 1.65; }
+    .cf-text em { color: var(--verde-m); font-style: normal; font-weight: 600; }
+    .cri-note { font-size: 11px; color: var(--cinza); margin-top: 10px; padding: 8px 12px; background: var(--cinza-claro); border-radius: 6px; line-height: 1.5; }
+    .cri-note::before { content: '⚡ '; }
+    .cri-variacao { background: var(--verde-pale); border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+    .cv-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--verde-m); margin-bottom: 6px; }
+    .cv-item { font-size: 11px; color: var(--preto); padding: 4px 0; border-bottom: 1px solid rgba(45,107,74,0.1); line-height: 1.4; }
+    .cv-item:last-child { border-bottom: none; }
+
+    /* CARD GRID */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { background: white; border-radius: 12px; border: 1px solid var(--bege-borda); padding: 22px; }
+
+    /* DIVIDER */
+    .div { height: 1px; background: var(--bege-borda); margin: 40px 0; }
+
+    /* FOOTER */
+    .footer { background: var(--preto); color: white; padding: 32px 40px; text-align: center; margin-top: 60px; }
+    .footer p { font-size: 12px; opacity: 0.5; }
+
+    @media(max-width:768px) {
+      .lotes,.info-strip,.grid2,.cri-body { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-agency">Agência Incandescente • Planejamento de Campanha</div>
+  <h1>Formação <span>Sistema Clássico Pilates</span> 2027</h1>
+  <p class="hero-sub">Allegra Studio • São Bernardo do Campo • Início: 29 de janeiro de 2027</p>
+  <div class="hero-pills">
+    <span class="hero-pill ouro">💡 Captação inicia em julho/2026</span>
+    <span class="hero-pill">🎓 Básico + Intermediário + Avançado</span>
+    <span class="hero-pill">💰 Budget: R$1.000 (Fase 1)</span>
+    <span class="hero-pill">👥 Meta mín.: 7 matrículas</span>
+    <span class="hero-pill">🏆 Capacidade: até 15 vagas</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- DADOS -->
+  <div class="section">
+    <div class="info-strip">
+      <div class="info-cell">
+        <div class="ic-l">Início</div>
+        <div class="ic-v">29 jan 2027 <small>módulo básico</small></div>
+      </div>
+      <div class="info-cell">
+        <div class="ic-l">Captação começa</div>
+        <div class="ic-v">Julho 2026 <small>pós-mentoria</small></div>
+      </div>
+      <div class="info-cell">
+        <div class="ic-l">Budget Fase 1</div>
+        <div class="ic-v">R$1.000 <small>jul–set/26</small></div>
+      </div>
+      <div class="info-cell">
+        <div class="ic-l">Equilíbrio</div>
+        <div class="ic-v">7 matrículas <small>mínimo</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOTES -->
+  <div class="section">
+    <div style="margin-bottom:16px;">
+      <div class="sec-tag">Estrutura de Preços</div>
+      <div class="sec-title">3 Lotes — Urgência Crescente</div>
+      <div class="sec-desc">A diferença entre o 1º e o 3º lote é de R$1.400 de matrícula + R$320/mês a mais. Isso é o argumento central de urgência.</div>
+    </div>
+    <div class="lotes">
+      <div class="lote l1">
+        <div class="lote-n">🥇 1º Lote</div>
+        <div class="lote-prazo">Até 30 de setembro/2026</div>
+        <div class="lote-price">16× R$570<small>/mês</small></div>
+        <div class="lote-matricula">✅ Matrícula <strong>isenta</strong></div>
+        <div class="lote-arg">Total: ~R$9.120. Melhor condição. Sem nenhuma entrada.</div>
+      </div>
+      <div class="lote l2">
+        <div class="lote-n">🥈 2º Lote</div>
+        <div class="lote-prazo">Até 30 de outubro/2026</div>
+        <div class="lote-price">14× R$670<small>/mês</small></div>
+        <div class="lote-matricula">+ Matrícula de <strong>R$1.400</strong></div>
+        <div class="lote-arg">Total: ~R$10.780. +R$1.660 vs 1º lote. Argumento: já foi tarde.</div>
+      </div>
+      <div class="lote l3">
+        <div class="lote-n">🥉 3º Lote</div>
+        <div class="lote-prazo">Nov/2026 em diante</div>
+        <div class="lote-price">12× R$890<small>/mês</small></div>
+        <div class="lote-matricula">+ Matrícula de <strong>R$1.400</strong></div>
+        <div class="lote-arg">Total: ~R$12.080. +R$2.960 vs 1º lote. Urgência máxima.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTRATÉGIA + ADVANTAGE+ -->
+  <div class="section">
+    <div style="margin-bottom:16px;">
+      <div class="sec-tag">Estratégia de Captação</div>
+      <div class="sec-title">Funil em 3 Fases — R$1.000 (Fase 1)</div>
+    </div>
+
+    <div class="adv-box">
+      <h3>🤖 Estratégia Meta Advantage+ (IA Andromeda) — Formação</h3>
+      <div class="adv-item"><span><strong>Lookalike de participantes da Mentoria (julho):</strong> Após a mentoria de julho, criar uma Lookalike 1% baseada nos participantes — este é o público com maior probabilidade de converter na formação. Alimentar imediatamente após o evento.</span></div>
+      <div class="adv-item"><span><strong>Advantage+ Audience amplo:</strong> Não restringir demograficamente. Informar sugestão: "Fisioterapeutas, Ed. Físicos, Pilates, Grande SP" e deixar o algoritmo buscar perfis equivalentes em outros interesses.</span></div>
+      <div class="adv-item"><span><strong>Formulário "Maior Intenção" com 3 perguntas:</strong> A qualificação da formação é mais complexa (maior ticket, maior comprometimento). 3 perguntas segmentam melhor e ensinam mais rápido ao algoritmo.</span></div>
+      <div class="adv-item"><span><strong>CBO com 3 conjuntos:</strong> Público frio / Lookalike mentoria / Remarketing. Budget centralizado na campanha — Meta redistribui automaticamente conforme performance de cada conjunto.</span></div>
+      <div class="adv-item"><span><strong>Rotação de criativos a cada virada de lote:</strong> Novos criativos a cada fase reseta o sinal de fadiga e reinforma ao algoritmo o novo argumento de urgência.</span></div>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div class="section">
+    <div style="margin-bottom:16px;">
+      <div class="sec-tag">Calendário de Veiculação — Fase 1</div>
+      <div class="sec-title">Julho a Setembro/2026 — R$1.000</div>
+      <div class="sec-desc">O 1º lote encerra em 30/set. Esta é a fase mais importante: condição máxima + público mais quente (pós-mentoria).</div>
+    </div>
+    <table class="cron-table">
+      <thead>
+        <tr>
+          <th style="width:110px">Mês / Período</th>
+          <th style="width:80px">Fase</th>
+          <th>Meta Ads</th>
+          <th>Orgânico (Instagram)</th>
+          <th>WhatsApp / CRM</th>
+          <th style="width:75px">Budget</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="mes">Julho<small>Pós-mentoria</small></div></td>
+          <td><span class="fase-tag fase-aq">Aquecimento</span></td>
+          <td>
+            <ul class="ul-mini">
+              <li>Campanha de tráfego/leads imediatamente após a mentoria (24/jul)</li>
+              <li>Criar Lookalike dos participantes da mentoria</li>
+              <li>#AD001 (vídeo da Ale sobre a formação) ao ar</li>
+              <li>Budget leve — objetivo: criar audiência e primeiros leads</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="ul-mini">
+              <li><strong>Conteúdo da mentoria vira ponte para a formação</strong></li>
+              <li>Post: "A mentoria foi o início. Quer ir mais fundo?"</li>
+              <li>Reels: bastidores do evento + CTA formação</li>
+              <li>Stories: anúncio oficial da Formação 2027</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="ul-mini">
+              <li>CTA individual para todos os participantes da mentoria</li>
+              <li>Mensagem: "você participou da mentoria — tem acesso especial ao 1º lote"</li>
+            </ul>
+          </td>
+          <td style="font-weight:700; color:var(--verde-m)">R$ 200</td>
+        </tr>
+        <tr>
+          <td><div class="mes">Agosto<small>1–31 ago</small></div></td>
+          <td><span class="fase-tag fase-lote1">1º Lote</span></td>
+          <td>
+            <ul class="ul-mini">
+              <li>Campanha principal — captação de leads (formulário)</li>
+              <li>3 conjuntos ativos: Público frio + Lookalike mentoria + Remarketing</li>
+              <li>#AD001 + #AD002 + #AD003 em simultâneo</li>
+              <li>CBO — deixar Meta distribuir budget</li>
+              <li>Meta de CPL: abaixo de R$40</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="ul-mini">
+              <li>Anunciar abertura oficial do 1º Lote</li>
+              <li>Posts: conteúdo programático de cada módulo</li>
+              <li>Reels: depoimento de ex-aluno formado</li>
+              <li>Stories: countdown "matrícula isenta até 30/set"</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="ul-mini">
+              <li>Resposta a leads em até 2h</li>
+              <li>Envio de material de apresentação da formação</li>
+              <li>Agendar ligações com interessados qualificados</li>
+            </ul>
+          </td>
+          <td style="font-weight:700; color:var(--verde-m)">R$ 450</td>
+        </tr>
+        <tr>
+          <td><div class="mes">Setembro<small>01–30 set</small></div></td>
+          <td><span class="fase-tag fase-lote1">1º Lote — Fechamento</span></td>
+          <td>
+            <ul class="ul-mini">
+              <li>Aumentar verba de remarketing (dobrar na última semana)</li>
+              <li>#AD004 (virada de lote) entra na semana 4</li>
+              <li>#AD005 (copy urgência financeira) nos últimos 7 dias</li>
+              <li>Suspender captação fria na última semana — concentrar em remarketing</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="ul-mini">
+              <li>Post: "faltam X dias para o 1º lote encerrar"</li>
+              <li>Stories diários com contagem regressiva</li>
+              <li>Reels: comparativo dos lotes (1º vs 2º = R$1.400 a mais)</li>
+              <li>Depoimentos de quem já confirmou matrícula (prova social)</li>
+            </ul>
+          </td>
+          <td>
+            <ul class="ul-mini">
+              <li>Follow-up em todos os leads abertos</li>
+              <li>Alerta: "1º lote encerra sexta, matrícula sobe R$1.400"</li>
+              <li>Facilitar assinatura de minuta de contrato (digital)</li>
+            </ul>
+          </td>
+          <td style="font-weight:700; color:var(--urgencia)">R$ 350</td>
+        </tr>
+        <tr class="inicio">
+          <td><div class="mes" style="color:var(--verde)">Out–Jan/27<small>Fases seguintes</small></div></td>
+          <td><span class="fase-tag fase-lote2">2º e 3º Lote</span></td>
+          <td colspan="4" style="font-size:12px; color:var(--verde); padding:14px 15px;">
+            <strong>Fase 2 (out/26) — 2º Lote:</strong> nova rodada de campanhas com argumento de virada de preço. Budget adicional a definir. Foco em remarketing + novos públicos.<br>
+            <strong>Fase 3 (nov–dez/26) — 3º Lote:</strong> urgência final "últimas vagas antes do início de janeiro". Depoimentos da turma formada.<br>
+            <strong>29 jan 2027:</strong> Início do Módulo Básico. Documentar para usar na captação da Formação 2028.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- BUDGET -->
+    <div class="budget-block">
+      <h3>💰 Distribuição de Budget Fase 1 — R$1.000 (jul–set/26)</h3>
+      <div class="brow">
+        <div class="brow-label">Aquecimento pós-mentoria (jul)</div>
+        <div class="brow-track"><div class="brow-fill bf1" style="width:20%">20%</div></div>
+        <div class="brow-value">R$ 200</div>
+      </div>
+      <div class="brow">
+        <div class="brow-label">Captação 1º Lote (ago)</div>
+        <div class="brow-track"><div class="brow-fill bf2" style="width:45%">45%</div></div>
+        <div class="brow-value">R$ 450</div>
+      </div>
+      <div class="brow">
+        <div class="brow-label">Urgência fechamento (set)</div>
+        <div class="brow-track"><div class="brow-fill bf3" style="width:35%">35%</div></div>
+        <div class="brow-value">R$ 350</div>
+      </div>
+      <div class="budget-total-bar">
+        <div><div class="btb-label">Total Fase 1 — Formação 2027</div></div>
+        <div class="btb-value">R$ 1.000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULÁRIO -->
+  <div class="section">
+    <div style="margin-bottom:20px;">
+      <div class="sec-tag">Lead Form — Meta Ads</div>
+      <div class="sec-title">Formulário Instantâneo com Qualificação</div>
+      <div class="sec-desc">3 perguntas que qualificam o lead, segmentam o atendimento e ensinam o algoritmo quem é o público ideal da formação.</div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="form-mockup">
+          <div class="form-top">
+            <div class="ft-title">Quero saber mais — Formação Clássica 2027</div>
+            <div class="ft-sub">Nossa equipe entra em contato para apresentar a formação completa</div>
+          </div>
+          <div class="form-body">
+            <div class="form-field">
+              <label>Nome completo *</label>
+              <div class="ff-input">Preenchido automaticamente pelo Meta</div>
+            </div>
+            <div class="form-field">
+              <label>WhatsApp *</label>
+              <div class="ff-input">Preenchido automaticamente pelo Meta</div>
+            </div>
+            <div class="form-field">
+              <label>📌 Qual é a sua graduação? *</label>
+              <div class="form-options">
+                <div class="form-option selected"><div class="fo-radio"></div> Fisioterapeuta</div>
+                <div class="form-option"><div class="fo-radio"></div> Educador(a) Físico(a)</div>
+                <div class="form-option"><div class="fo-radio"></div> Bacharel em Dança</div>
+                <div class="form-option"><div class="fo-radio"></div> Ainda em formação / outro</div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>📌 Você já trabalha com Pilates? *</label>
+              <div class="form-options">
+                <div class="form-option"><div class="fo-radio"></div> Sim, com Pilates Contemporâneo</div>
+                <div class="form-option selected"><div class="fo-radio"></div> Sim, já tive contato com o Clássico</div>
+                <div class="form-option"><div class="fo-radio"></div> Ainda não, quero iniciar na área</div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>📌 Você está em São Paulo ou Grande SP? *</label>
+              <div class="form-options">
+                <div class="form-option"><div class="fo-radio"></div> Sim, São Paulo capital</div>
+                <div class="form-option"><div class="fo-radio"></div> Sim, Grande SP / ABCD / interior</div>
+                <div class="form-option"><div class="fo-radio"></div> Não, mas tenho interesse mesmo assim</div>
+              </div>
+            </div>
+            <button class="form-submit">✓ Quero receber mais informações</button>
+            <div class="form-privacy">Seus dados são sigilosos e não serão compartilhados. Política de Privacidade aplicável.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="sec-tag" style="margin-bottom:8px;">Lógica de atendimento por resposta</div>
+          <div style="font-size:12px; line-height:1.7;">
+            <p style="margin-bottom:10px;"><strong>Graduação → Fisioterapeuta / Ed. Físico:</strong><br>Lead qualificado. Abordagem: apresentação técnica da metodologia, diferenciais, comparativo com pilates contemporâneo.</p>
+            <p style="margin-bottom:10px;"><strong>Já trabalha com Contemporâneo:</strong><br>Argumento principal: "a formação clássica não substitui — ela aprofunda e valoriza o seu trabalho." Mostrar ganhos financeiros e de retenção de alunos.</p>
+            <p style="margin-bottom:10px;"><strong>Fora de SP / Não mora perto:</strong><br>Verificar disposição para se deslocar mensalmente. Se sim, manter. Se não, filtrar.</p>
+            <p><strong>Ainda em formação / outro:</strong><br>Nutrir com conteúdo educativo. Contato mais lento — avaliar se atende pré-requisito (graduação completa exigida).</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="sec-tag" style="margin-bottom:8px;">Mensagem pós-formulário (Meta)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Título</div>
+              <div class="cf-text">Obrigado pelo interesse! 🎓</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Mensagem</div>
+              <div class="cf-text">Recebemos suas informações. Nossa equipe vai entrar em contato pelo WhatsApp em até 4 horas para te apresentar todos os detalhes da Formação e tirar suas dúvidas. Fique atento!</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Botão</div>
+              <div class="cf-text">Ver o site da Formação →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRIATIVOS -->
+  <div class="section">
+    <div style="margin-bottom:20px;">
+      <div class="sec-tag">Criativos — Copys 100% Prontas</div>
+      <div class="sec-title">8 Variações para toda a Fase 1</div>
+      <div class="sec-desc">Copies finalizadas por fase de funil e lote. Cada criativo tem todos os campos prontos para o designer.</div>
+    </div>
+
+    <!-- AD001 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD001 — Abertura / Pós-Mentoria</div>
+          <div class="cri-title">Vídeo da Ale — "Para quem a mentoria foi só o começo"</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge vdeo">📹 Vídeo 30–40s</span>
+          <span class="cri-badge">Reels</span>
+          <span class="cri-badge adv">Advantage+</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Script (fala da Ale)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Hook (0–4s)</div>
+              <div class="cf-text"><em>"Você gostou da mentoria? Então você vai amar o que vem a seguir."</em></div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Corpo (4–25s)</div>
+              <div class="cf-text">"Em janeiro de 2027, abro uma nova turma da Formação em Sistema Clássico Pilates aqui no Allegra Studio. Em um ano completo, você vai dominar todo o repertório — do básico ao avançado — em 40+ equipamentos originais, com acompanhamento, estágio e mentoria ao longo do processo."</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Fechamento (25–38s)</div>
+              <div class="cf-text">"O 1º lote está com matrícula isenta — só até setembro. Clica no botão e fala com a equipe."</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Legenda do Anúncio</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Texto principal</div>
+              <div class="cf-text">A Mentoria de julho mostrou o caminho. A Formação te leva até o final.<br><br>Em janeiro de 2027, a professora Ale Soares abre uma nova turma da <strong>Formação em Sistema Clássico Pilates</strong> no Allegra Studio — São Bernardo do Campo.<br><br>🏆 Em 1 ano, você vai aprender:<br>✅ Repertório completo: básico, intermediário e avançado<br>✅ 40+ equipamentos originais Equipilates<br>✅ Workshops, mentorias e estágio inclusos<br>✅ Metodologia reconhecida internacionalmente<br>✅ Grupo seleto — máximo 15 profissionais<br><br>💳 1º Lote: Matrícula ISENTA + 16× R$570<br>⚠️ Condição disponível apenas até 30 de setembro.<br><br>👉 Clique em "Saiba mais" e receba todas as informações.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">Formação Clássica 2027 — 1º Lote: matrícula isenta</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Descrição</div>
+              <div class="cf-text">São Bernardo do Campo • Início jan/27 • 40+ equipamentos originais</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD002 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD002 — Público Frio</div>
+          <div class="cri-title">Para quem nunca ouviu falar da Allegra</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge vdeo">📹 Vídeo 30s</span>
+          <span class="cri-badge img">🖼️ Imagem</span>
+          <span class="cri-badge adv">Advantage+</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Script do Vídeo</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Hook (0–4s)</div>
+              <div class="cf-text"><em>"Fisioterapeuta ou Educador Físico — você já pensou em se especializar no método que o Joseph Pilates criou de verdade?"</em></div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Corpo</div>
+              <div class="cf-text">"O Pilates Clássico — o método original — é diferente do que a maioria dos cursos ensina. No Allegra Studio, desde 2005, formamos profissionais no Sistema Clássico completo: básico, intermediário e avançado. Em 40+ equipamentos originais, com mentoria real e acompanhamento durante o processo."</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Fechamento</div>
+              <div class="cf-text">"Turma 2027 com 1º Lote aberto. Matrícula isenta até setembro. Clica e saiba mais."</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Legenda</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Texto principal</div>
+              <div class="cf-text">Existe uma diferença entre conhecer o Pilates e dominar o Método Clássico.<br><br>O Método criado por Joseph Pilates tem uma lógica de progressão específica — uma inteligência de corpo que a maioria dos instrutores nunca foi ensinada.<br><br>Na Formação do <strong>Allegra Studio</strong>, você aprende do zero ao avançado, com 40+ equipamentos originais, em São Bernardo do Campo.<br><br>👤 Para: Fisioterapeutas, Educadores Físicos e Bacharéis em Dança<br>📅 Início: 29 de janeiro de 2027<br>💳 1º Lote: matrícula isenta + 16× R$570<br><br>Vagas limitadas. 👉 Clique e receba o programa completo.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">Formação Sistema Clássico Pilates 2027 — Turma aberta</div>
+            </div>
+          </div>
+          <div class="cri-note">Para público frio, o texto precisa educar antes de vender. Explicar o que diferencia o método clássico é o principal trabalho deste criativo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD003 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD003 — Segmento: Contemporâneo → Clássico</div>
+          <div class="cri-title">Para quem já ensina Pilates e quer fazer a transição</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge img">🖼️ Imagem</span>
+          <span class="cri-badge vdeo">📹 Vídeo 20s</span>
+          <span class="cri-badge adv">Advantage+</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Legenda — Variação A (principal)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Texto principal</div>
+              <div class="cf-text">Você já ensina Pilates — mas já se perguntou se o que você sabe é o suficiente para entregar os resultados que o método pode oferecer?<br><br>Muitos instrutores que chegam ao Allegra Studio vêm do Pilates Contemporâneo em busca de profundidade técnica. E encontram: a lógica do sistema original, as progressões corretas, o domínio real dos aparelhos.<br><br>A transição do Contemporâneo para o Clássico muda a forma como você ensina — e o resultado que você entrega para seus alunos.<br><br>📅 Formação 2027 — início 29 de janeiro<br>💳 1º Lote: matrícula isenta + 16× R$570 (até 30/set)<br>📍 Allegra Studio • São Bernardo do Campo<br><br>👉 Saiba mais e converse com a equipe.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">Você já ensina Pilates. Pronto para o método original?</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Legenda — Variação B (mais direta)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Texto principal</div>
+              <div class="cf-text">Instrutora, há uma diferença entre o Pilates que você aprendeu e o Pilates que Joseph Pilates criou.<br><br>Se você quer ir além do Contemporâneo e dominar o Sistema Clássico completo — esta é a formação.<br><br>✅ Do básico ao avançado<br>✅ 40+ equipamentos originais<br>✅ São Bernardo do Campo<br>✅ Turma de no máximo 15 profissionais<br><br>1º Lote aberto com matrícula isenta. Encerra em setembro.<br><br>👉 Clique para receber o programa.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">Do Contemporâneo para o Clássico — Formação 2027</div>
+            </div>
+          </div>
+          <div class="cri-variacao">
+            <div class="cv-label">Headlines para o Advantage+ testar</div>
+            <div class="cv-item">A: "Você já ensina Pilates. Pronto para o método original?"</div>
+            <div class="cv-item">B: "Do Contemporâneo para o Clássico — Formação 2027"</div>
+            <div class="cv-item">C: "A formação que muda a forma como você ensina Pilates"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD004 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD004 — Carrossel Conteúdo Programático</div>
+          <div class="cri-title">O que você vai aprender nos 3 módulos</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge carro">🖼️ Carrossel 6 cards</span>
+          <span class="cri-badge">Feed</span>
+          <span class="cri-badge adv">Advantage+</span>
+        </div>
+      </div>
+      <div class="cri-body-full">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div>
+            <div class="cri-section-label">Cards do Carrossel</div>
+            <div class="copy-box">
+              <div class="copy-field">
+                <div class="cf-label">Card 1 — Hook</div>
+                <div class="cf-text"><em>"Em 1 ano, você vai dominar o Sistema Clássico Pilates do zero ao avançado."</em><br>Visual: foto do estúdio cheio de equipamentos.</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Card 2 — Módulo Básico (150h)</div>
+                <div class="cf-text">🔹 Alicerce do método<br>Técnicas minuciosas do repertório básico<br>Workshops + mentoria + estágio<br>Avaliação ao final do módulo</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Card 3 — Módulo Intermediário (300h)</div>
+                <div class="cf-text">🔹 Aprofundamento técnico<br>Repertório intermediário completo<br>Relação entre todos os aparelhos do sistema<br>Prática de ensino supervisionada</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Card 4 — Módulo Avançado (450h)</div>
+                <div class="cf-text">🔹 Domínio total do método<br>Repertório avançado completo<br>Prova prática e teórica<br>Certificação internacional</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Card 5 — Bônus</div>
+                <div class="cf-text">🎁 BÔNUS INCLUSOS:<br>✅ Presença nos módulos da próxima turma<br>✅ Acesso gravado a todo o conteúdo<br>✅ Manual com +300 imagens detalhadas<br>✅ 40+ equipamentos originais Equipilates</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Card 6 — CTA</div>
+                <div class="cf-text"><em>1º LOTE ABERTO<br>Matrícula ISENTA + 16× R$570<br>Até 30 de setembro<br>→ Garantir minha vaga</em></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cri-section-label">Legenda do Anúncio</div>
+            <div class="copy-box">
+              <div class="copy-field">
+                <div class="cf-label">Texto principal</div>
+                <div class="cf-text">Você sabia que o Pilates Clássico tem um repertório completo de mais de 500 exercícios organizados em níveis — e que a maioria dos instrutores conhece menos de 20% disso?<br><br>Na Formação do Allegra Studio, você aprende tudo. Em 1 ano, com o acompanhamento da professora Ale Soares, você vai trabalhar todo o sistema: do básico ao avançado, nos aparelhos originais, com progressão pedagógica real.<br><br>➡ Deslize para ver o conteúdo completo dos 3 módulos.</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Headline</div>
+                <div class="cf-text">Formação Clássica 2027: 3 módulos, 1 ano, método completo</div>
+              </div>
+              <div class="copy-field">
+                <div class="cf-label">Descrição</div>
+                <div class="cf-text">São Bernardo do Campo • 40+ equipamentos originais • Máximo 15 vagas</div>
+              </div>
+            </div>
+            <div class="cri-note">O carrossel funciona muito bem para formações longas porque permite detalhar o valor entregue antes de pedir a conversão. Fundamental para público frio.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD005 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD005 — Prova Social</div>
+          <div class="cri-title">Depoimento de ex-aluno formado pelo Allegra</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge vdeo">📹 Vídeo 30–45s</span>
+          <span class="cri-badge">Reels</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Roteiro (fala do ex-aluno)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Hook (0–4s)</div>
+              <div class="cf-text"><em>"A formação da Ale mudou completamente a forma como eu vejo o Pilates — e os resultados dos meus alunos."</em></div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Desenvolvimento (4–30s)</div>
+              <div class="cf-text">"Antes eu achava que sabia. Depois da formação, eu entendi que estava apenas na superfície do método. A Ale não ensina receita — ela ensina você a pensar como um instrutor clássico. Hoje meus alunos progridem mais rápido, ficam mais tempo comigo e eu tenho mais confiança na hora de adaptar."</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">CTA (30–40s)</div>
+              <div class="cf-text">"Se você está considerando a formação, vai aqui meu conselho: faz. Você não vai se arrepender."</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Overlay de texto</div>
+              <div class="cf-text">[NOME, formação/profissão] • Turma [ANO] Allegra Studio</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Legenda</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Texto principal</div>
+              <div class="cf-text">A turma anterior já sabe: a Formação Clássica do Allegra muda a forma como você ensina Pilates.<br><br>[NOME] — [Fisioterapeuta / Ed. Físico(a)] — fez parte da última turma. O que ela/ele tem a dizer é melhor do que qualquer argumento nosso.<br><br>📅 Formação 2027 — vagas abertas para a próxima turma<br>💳 1º Lote: matrícula isenta + 16× R$570 (até 30/set)<br><br>👉 Clique e saiba como participar.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">"A formação mudou completamente a forma como eu ensino"</div>
+            </div>
+          </div>
+          <div class="cri-note">Headline com aspas de aluno real tem CTR consistentemente acima da média em formações de alto valor. Usar no conjunto de lookalike e remarketing.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD006 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD006 — Argumento Financeiro (Virada de Lote)</div>
+          <div class="cri-title">Quanto custa esperar? Comparativo visual dos lotes</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge img">🖼️ Imagem</span>
+          <span class="cri-badge lote">⚡ Virada set/26</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Arte (briefing designer)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Estrutura visual</div>
+              <div class="cf-text">Dois lados: esquerdo (verde) = 1º Lote. Direito (cinza/riscado) = 2º Lote.<br><br>Esquerdo: "Matrícula ISENTA + 16× R$570 = R$9.120"<br>Direito: "R$1.400 + 14× R$670 = R$10.780"<br><br>Destaque central: <strong>"+R$1.660 se deixar passar"</strong><br>Rodapé: "1º Lote encerra 30 de setembro"</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Legenda</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Variação A — Semana da virada</div>
+              <div class="cf-text">Esta semana, o 1º Lote da Formação 2027 encerra.<br><br>Depois do dia 30 de setembro, a matrícula sobe R$1.400.<br><br>Não é urgência artificial — é a tabela de preços que foi definida desde o início. Quem garantiu no 1º Lote economiza mais de R$1.600 no investimento total.<br><br>📅 Início: 29 de janeiro de 2027<br>📍 Allegra Studio • São Bernardo do Campo<br>💳 Ainda no 1º Lote: matrícula isenta + 16× R$570<br><br>👉 Falar com a equipe agora e garantir a condição.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Variação B — Última semana</div>
+              <div class="cf-text">Faltam 5 dias para o 1º Lote encerrar.<br><br>Depois disso, a matrícula não é mais isenta. Quem espera paga R$1.400 a mais.<br><br>A formação começa em janeiro de 2027. Tem tempo para decidir — mas o preço muda na sexta-feira.<br><br>👉 Clique e converse com a equipe agora.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">1º Lote encerrando — depois sobe R$1.400</div>
+            </div>
+          </div>
+          <div class="cri-note">O argumento de perda financeira concreta (não abstrata) é o mais eficaz para formações com lotes. "R$1.660 a mais" é mais persuasivo do que "última chance".</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD007 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD007 — Remarketing</div>
+          <div class="cri-title">Para quem já interagiu mas não preencheu o formulário</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge img">🖼️ Imagem</span>
+          <span class="cri-badge remarketing">🔴 Remarketing</span>
+          <span class="cri-badge">Stories</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Arte (briefing designer)</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Visual stories</div>
+              <div class="cf-text">Foto da Ale em aula / equipamentos. Overlay texto: "Ainda pensando na Formação Clássica?" + logo + "Falar com equipe →"</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Visual feed</div>
+              <div class="cf-text">Imagem clean do espaço. Texto sobreposto: "1º Lote: matrícula isenta. Até 30/set."</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Legenda</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Variação A — Empática</div>
+              <div class="cf-text">Você viu a Formação Clássica do Allegra Studio. É uma decisão importante — entendemos que leva tempo.<br><br>Se quiser conversar sem compromisso, nossa equipe está disponível para tirar todas as dúvidas sobre o programa, formato, pagamento e o que esperar do ano todo.<br><br>A conversa é gratuita e sem pressão. 👉 Clique e fale com a equipe.</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Variação B — Direta</div>
+              <div class="cf-text">O 1º Lote da Formação 2027 ainda está aberto — com matrícula isenta.<br><br>Encerra em 30 de setembro. Depois disso, muda o preço.<br><br>👉 Falar com a equipe agora</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">Ainda pensando? A equipe pode ajudar a decidir.</div>
+            </div>
+          </div>
+          <div class="cri-note">Remarketing de formações longas precisa de abordagem empática (variação A) antes da urgência (variação B). Testar as duas — o Advantage+ vai mostrar qual funciona melhor para este público.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD008 -->
+    <div class="cri-card">
+      <div class="cri-header">
+        <div>
+          <div class="cri-num">#AD008 — Diferencial Competitivo</div>
+          <div class="cri-title">Por que o Allegra é diferente das outras formações</div>
+        </div>
+        <div class="cri-badges">
+          <span class="cri-badge img">🖼️ Imagem</span>
+          <span class="cri-badge carro">🖼️ Carrossel</span>
+          <span class="cri-badge adv">Advantage+</span>
+        </div>
+      </div>
+      <div class="cri-body">
+        <div>
+          <div class="cri-section-label">Legenda — Posicionamento vs. Concorrentes</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Texto principal</div>
+              <div class="cf-text">Existem vários cursos de Pilates por aí. Mas poucos ensinam o método original da forma que ele foi criado.<br><br>O que torna a Formação do Allegra diferente:<br><br>✦ <strong>Desde 2005</strong> — não somos novidade, somos referência<br>✦ <strong>40+ equipamentos originais Equipilates</strong> — você aprende no material real, não em substitutos<br>✦ <strong>Grupo seleto</strong> — máximo 15 profissionais por turma. Atenção individual real.<br>✦ <strong>Ale Soares como instrutora direta</strong> — não é uma escola com franquias. É o método transmitido pessoalmente.<br>✦ <strong>Bônus exclusivo:</strong> presença nos módulos da próxima turma + acesso gravado a todo o conteúdo<br><br>Não vendemos volume. Vendemos profundidade.<br><br>📅 Turma 2027 — início 29/jan<br>💳 1º Lote: matrícula isenta + 16× R$570<br><br>👉 Saiba mais</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Headline</div>
+              <div class="cf-text">Por que profissionais sérios escolhem o Allegra</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cri-section-label">Se usar como carrossel</div>
+          <div class="copy-box">
+            <div class="copy-field">
+              <div class="cf-label">Card 1 — Hook</div>
+              <div class="cf-text"><em>"Você sabe a diferença entre um curso de Pilates e uma formação real?"</em></div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Cards 2–5</div>
+              <div class="cf-text">Cada card = um diferencial do Allegra (equipamentos originais / desde 2005 / grupo seleto / Ale como instrutora direta / bônus exclusivos)</div>
+            </div>
+            <div class="copy-field">
+              <div class="cf-label">Card final</div>
+              <div class="cf-text">1º Lote: matrícula isenta + 16× R$570 → Garantir minha vaga</div>
+            </div>
+          </div>
+          <div class="cri-variacao">
+            <div class="cv-label">Headlines alternativos para Advantage+</div>
+            <div class="cv-item">A: "Por que profissionais sérios escolhem o Allegra"</div>
+            <div class="cv-item">B: "Desde 2005. 40+ equipamentos. Grupo de 15."</div>
+            <div class="cv-item">C: "A formação que seus colegas não tiveram acesso"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- section criativos -->
+
+</div><!-- container -->
+
+<div class="footer">
+  <div class="container">
+    <p>Agência Incandescente • Planejamento Formação 2027 — Allegra Studio • Junho 2026</p>
+    <p style="margin-top:4px;">Documento interno — não compartilhar sem aprovação</p>
+  </div>
+</div>
+
+</body>
+</html>
